@@ -35,6 +35,10 @@ NocoDB is accessible from anywhere over a Cloudflare tunnel, protected by Cloudf
 
 So, I thought adding a shortcut to the form for the Logs table to my home screen would work. Unfortunately, NocoDB doesn't support forms on mobile browsers. No worries, I thought, I'll use the public share link. This worked better, but unfortunately, Brave, Chrome and Firefox all open the NocoDB home page, which is not exactly handy for quickly logging a task. I also tried Chrome's "Install webpage" option, with the same result. Thankfully, Samsung Browser doesn't display this behaviour, so I get the one-click, open-the-form behaviour I wanted, with Cloudflare Access allowing one month of access before requiring a new code.
 
+![](/images/uploads/20261208-145045.png)
+
+_WHat the quick access mobile form looks like_
+
 ### **Adding work days**
 
 I quickly realised a problem: if I don't do any work for a few days, for example if I go on holiday, everything is marked as needs attention when I get back to work, which is less than helpful. Rather than using actual days to mark progress, I decided to introduce the concept of work days.
