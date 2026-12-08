@@ -4,7 +4,15 @@ description: I created a custom task tracking system to meet my needs using NoCo
 date: 2026-12-08T14:17:00
 draft: true
 tags:
-  - task tracking, project management, productivity, self-hosted, NocoDB, Home Assistant, automation, homelab, home automation
+  - Task Tracking
+  - Project Management
+  - Productivity
+  - Self-Hosted
+  - NocoDB
+  - Home Assistant
+  - Automation
+  - Homelab
+  - Home Automation
 categories: []
 showComments: true
 ---
