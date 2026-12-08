@@ -1,0 +1,86 @@
+# Settings for the blog editor at https://josephrobertmorris.co.uk/admin/
+# (Sveltia CMS). Lines starting with # are notes and are ignored.
+
+backend:
+  name: github
+  repo: sirromeoj1/josephrobertmorris-blog
+  branch: master
+  # Sign in with a fine-grained GitHub access token (no login helper needed).
+
+site_url: https://josephrobertmorris.co.uk
+display_url: https://josephrobertmorris.co.uk
+
+# Where uploaded images are saved in the repo, and the web address they get.
+media_folder: static/images/uploads
+public_folder: /images/uploads
+
+# Keep file names web-safe (no spaces or accents).
+slug:
+  encoding: ascii
+  clean_accents: true
+
+# One section of the editor per blog section. All five use the same fields:
+# the "&post_fields" / "*post_fields" bits mean "reuse the list defined above".
+collections:
+  - name: 3d-printing
+    label: 3D Printing
+    label_singular: 3D Printing post
+    folder: content/3d-printing
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields: &post_fields
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string, required: false, hint: "One-line summary shown under the title in post lists" }
+      - { label: Publish date, name: date, widget: datetime }
+      - { label: Draft (hide from the site), name: draft, widget: boolean, default: false }
+      - { label: Tags, name: tags, widget: list, required: false, hint: "Separate with commas" }
+      - { label: Categories, name: categories, widget: list, required: false }
+      - { label: Show comments, name: showComments, widget: boolean, default: true }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: home-assistant
+    label: Home Assistant
+    label_singular: Home Assistant post
+    folder: content/home-assistant
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields: *post_fields
+
+  - name: home-lab
+    label: Home Lab
+    label_singular: Home Lab post
+    folder: content/home-lab
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields: *post_fields
+
+  - name: networking-and-self-hosting
+    label: Networking & Self-Hosting
+    label_singular: Networking & Self-Hosting post
+    folder: content/networking-and-self-hosting
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields: *post_fields
+
+  - name: misc
+    label: Misc
+    label_singular: Misc post
+    folder: content/misc
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields: *post_fields
+
+  # Stand-alone pages that aren't blog posts, e.g. a Contact page.
+  # These live directly in content/ and get addresses like /contact/
+  - name: pages
+    label: Pages
+    label_singular: Page
+    folder: content
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string, required: false }
+      - { label: Draft (hide from the site), name: draft, widget: boolean, default: false }
+      - { label: Show comments, name: showComments, widget: boolean, default: false }
+      - { label: Body, name: body, widget: markdown }
